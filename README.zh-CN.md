@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://easyrev.github.io/PurePin/assets/icon.png" width="88" height="88" alt="PurePin 图标" />
+<img src="https://easyrev.github.io/PurePin/assets/icon.svg" width="80" height="80" alt="PurePin 图标" />
 
 # PurePin
 
@@ -8,15 +8,13 @@
 
 极简、原生的 macOS 截图工具。
 
-[English](README.md) · 简体中文
-
-[**▶ 在线看宣传片（30 秒）**](https://easyrev.github.io/PurePin/?lang=zh) · [下载 Mac 版 PurePin](https://github.com/easyrev/PurePin/releases/latest)
-
-<a href="https://easyrev.github.io/PurePin/?lang=zh"><img src="assets/PurePin-README.gif" width="960" alt="截取一张车票，用箭头标出发车时间，给条码打码，再把车票贴在地图和行程表上方。" /></a>
+[English](README.md) · 简体中文 · [**下载 Mac 版 PurePin**](https://github.com/easyrev/PurePin/releases/latest)
 
 只想截张图，不想先登录、关掉升级弹窗，再到一堆功能里找截图键。
 
 </div>
+
+https://github.com/user-attachments/assets/470b659a-981e-4ad5-afb5-bc83b542a1f6
 
 | Capture | Edit | Pin |
 | :--- | :--- | :--- |
@@ -114,7 +112,7 @@
 
 <div align="center">
 
-[获取 PurePin](#获取-purepin) · [隐私](PRIVACY.zh-CN.md) · [使用与反馈](SUPPORT.zh-CN.md)
+[获取 PurePin](#获取-purepin) · [按章节观看](https://easyrev.github.io/PurePin/?lang=zh) · [隐私](PRIVACY.zh-CN.md) · [使用与反馈](SUPPORT.zh-CN.md)
 
 <sub>PurePin 目前闭源，此仓库用于分发与反馈。Copyright © 2026 PurePin.</sub>
 

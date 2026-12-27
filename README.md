@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://easyrev.github.io/PurePin/assets/icon.png" width="88" height="88" alt="PurePin icon" />
+<img src="https://easyrev.github.io/PurePin/assets/icon.svg" width="80" height="80" alt="PurePin icon" />
 
 # PurePin
 
@@ -8,16 +8,14 @@
 
 A small, native screenshot app for macOS.
 
-English · [简体中文](README.zh-CN.md)
-
-[**▶ Watch the film (30s)**](https://easyrev.github.io/PurePin/) · [Download PurePin for Mac](https://github.com/easyrev/PurePin/releases/latest)
-
-<a href="https://easyrev.github.io/PurePin/"><img src="assets/PurePin-README.gif" width="960" alt="Capture a train ticket, mark the departure time, mask the barcode, and keep the ticket pinned over a map and itinerary." /></a>
+English · [简体中文](README.zh-CN.md) · [**Download PurePin for Mac**](https://github.com/easyrev/PurePin/releases/latest)
 
 For those tired of signing in, dismissing upgrade prompts,<br />
 and digging through features just to take a screenshot.
 
 </div>
+
+https://github.com/user-attachments/assets/470b659a-981e-4ad5-afb5-bc83b542a1f6
 
 | Capture | Edit | Pin |
 | :--- | :--- | :--- |
@@ -115,7 +113,7 @@ Drag a pin to move it, nudge it with arrow keys, scroll or pinch to resize it, h
 
 <div align="center">
 
-[Download](#download) · [Privacy](PRIVACY.md) · [Help & feedback](SUPPORT.md)
+[Download](#download) · [Video chapters](https://easyrev.github.io/PurePin/) · [Privacy](PRIVACY.md) · [Help & feedback](SUPPORT.md)
 
 <sub>PurePin is currently closed source. This repository hosts downloads and feedback. Copyright © 2026 PurePin.</sub>
 

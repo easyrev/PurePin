@@ -7,7 +7,7 @@
   <meta name="description" content="Watch PurePin capture, annotate and pin a train ticket on macOS in 30 seconds.">
   <meta property="og:title" content="PurePin — Capture. Edit. Pin.">
   <meta property="og:image" content="https://easyrev.github.io/PurePin/assets/PurePin-Cover.png">
-  <link rel="icon" href="./assets/icon.png">
+  <link rel="icon" href="./assets/icon.svg">
   <style>
     * { box-sizing: border-box }
     :root { color-scheme: dark; font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #f4f7ff; background: #040713 }
@@ -17,8 +17,7 @@
     header, a, button { display: flex; align-items: center }
     header { gap: 16px; margin-bottom: 18px }
     a { text-decoration: none; color: inherit }
-    .brand { margin-right: auto; gap: 6px; font-weight: 700; font-size: 23px; letter-spacing: -.8px }
-    .brand img { margin-left: -4px }
+    .brand { margin-right: auto; gap: 10px; font-weight: 700; font-size: 23px; letter-spacing: -.8px }
     .download { background: #eff5ff; color: #071326; padding: 10px 17px; border-radius: 99px; font-size: 14px; font-weight: 600 }
     .download:hover { background: #d3e7ff }
     button { cursor: pointer; font: inherit; padding: 0; color: #b2c1dd; border: none; background: none }
@@ -38,8 +37,8 @@
       nav { gap: 6px; margin-top: 16px }
       nav button { flex-direction: column; gap: 5px; font-size: 13px }
       video { border-radius: 10px }
-      .brand { font-size: 19px; gap: 2px }
-      .brand img { width: 36px; height: 36px }
+      .brand { font-size: 19px; gap: 7px }
+      .brand img { width: 29px; height: 29px }
       .download { font-size: 13px; padding: 8px 13px }
     }
     @media (max-width: 440px) { #sound span { display: none } #sound { padding: 8px } }
@@ -53,7 +52,7 @@
 <body>
   <main>
     <header>
-      <a class="brand" href="https://github.com/easyrev/PurePin"><img src="./assets/icon.png" width="42" height="42" alt="">PurePin</a>
+      <a class="brand" href="https://github.com/easyrev/PurePin"><img src="./assets/icon.svg" width="34" height="34" alt="">PurePin</a>
       <button id="sound" hidden aria-label="Sound on">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
           <path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6M19 5.5a9 9 0 0 1 0 13"/>

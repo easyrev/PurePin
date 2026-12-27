@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PurePin — Capture. Edit. Pin.</title>
+  <meta name="description" content="Watch PurePin capture, annotate and pin a train ticket on macOS in 30 seconds.">
+  <meta property="og:title" content="PurePin — Capture. Edit. Pin.">
+  <meta property="og:image" content="https://easyrev.github.io/PurePin/assets/PurePin-Cover.png">
+  <link rel="icon" href="./assets/icon.png">
+  <style>
+    * { box-sizing: border-box }
+    :root { color-scheme: dark; font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #f4f7ff; background: #040713 }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center;
+      background: radial-gradient(ellipse at 48% 45%, #0b2148, transparent 74%) }
+    main { width: min(1160px, 92vw, max(56vw, (100svh - 180px) * 16 / 9)); padding: 20px 0 26px }
+    header, a, button { display: flex; align-items: center }
+    header { gap: 16px; margin-bottom: 18px }
+    a { text-decoration: none; color: inherit }
+    .brand { margin-right: auto; gap: 6px; font-weight: 700; font-size: 23px; letter-spacing: -.8px }
+    .brand img { margin-left: -4px }
+    .download { background: #eff5ff; color: #071326; padding: 10px 17px; border-radius: 99px; font-size: 14px; font-weight: 600 }
+    .download:hover { background: #d3e7ff }
+    button { cursor: pointer; font: inherit; padding: 0; color: #b2c1dd; border: none; background: none }
+    [hidden] { display: none }
+    #sound { gap: 6px; font-size: 14px; color: #bcdcff }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; background: #020610;
+      box-shadow: 0 0 0 1px #d3e4ff24, 0 18px 64px #0005 }
+    nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 22px }
+    nav button { gap: 10px; border-top: 2px solid #849ec83d; padding: 12px 0 4px; font-size: 15px; font-weight: 550 }
+    time { color: #8296bb; font-size: 12px; font-variant-numeric: tabular-nums }
+    button:hover, button[aria-current] { color: #fff; border-color: #629aff }
+    button[aria-current] time { color: #91c8ff }
+    :focus-visible { outline: 2px solid #95c9ff; outline-offset: 4px }
+    @media (max-width: 760px), (max-aspect-ratio: 1/1) {
+      main { width: 94vw }
+      header { gap: 12px; margin-bottom: 14px }
+      nav { gap: 6px; margin-top: 16px }
+      nav button { flex-direction: column; gap: 5px; font-size: 13px }
+      video { border-radius: 10px }
+      .brand { font-size: 19px; gap: 2px }
+      .brand img { width: 36px; height: 36px }
+      .download { font-size: 13px; padding: 8px 13px }
+    }
+    @media (max-width: 440px) { #sound span { display: none } #sound { padding: 8px } }
+    @media (max-height: 500px) and (orientation: landscape) {
+      main { width: min(100vw, 177.77svh); padding: 0 }
+      header, nav { display: none }
+      video { border-radius: 0 }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="https://github.com/easyrev/PurePin"><img src="./assets/icon.png" width="42" height="42" alt="">PurePin</a>
+      <button id="sound" hidden aria-label="Sound on">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6M19 5.5a9 9 0 0 1 0 13"/>
+        </svg>
+        <span data-zh="开启声音">Sound on</span>
+      </button>
+      <a class="download" href="https://github.com/easyrev/PurePin/releases/latest" data-zh="下载 PurePin">Get PurePin</a>
+    </header>
+    <video playsinline controls preload="metadata" aria-label="PurePin" poster="./assets/PurePin-Cover.png" src="./assets/PurePin-Velocity.mp4"></video>
+    <nav aria-label="Chapters">
+      <button data-start="0" aria-current="true"><time datetime="PT0S">0:00</time><span data-zh="截图">Capture</span></button>
+      <button data-start="4.32"><time datetime="PT4S">0:04</time><span data-zh="标注">Edit</span></button>
+      <button data-start="9"><time datetime="PT9S">0:09</time><span data-zh="贴图">Pin</span></button>
+      <button data-start="16"><time datetime="PT16S">0:16</time><span data-zh="安装体积">App size</span></button>
+      <button data-start="20"><time datetime="PT20S">0:20</time><span data-zh="空闲内存">Memory</span></button>
+    </nav>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const sound = document.querySelector('#sound');
+    const chapters = [...document.querySelectorAll('nav button')];
+    const language = new URLSearchParams(location.search).get('lang') || navigator.language;
+    if (language.startsWith('zh')) {
+      document.documentElement.lang = 'zh-CN';
+      document.title = 'PurePin · 截图、标注、贴图';
+      document.querySelectorAll('[data-zh]').forEach(el => el.textContent = el.dataset.zh);
+      sound.setAttribute('aria-label', '开启声音');
+      document.querySelector('nav').setAttribute('aria-label', '章节');
+    }
+
+    video.addEventListener('timeupdate', () => {
+      const active = chapters.filter(button => video.currentTime >= Number(button.dataset.start)).pop();
+      for (const chapter of chapters) {
+        if (chapter === active) chapter.setAttribute('aria-current', 'true');
+        else chapter.removeAttribute('aria-current');
+      }
+    });
+    chapters.forEach(button => button.addEventListener('click', () => {
+      video.currentTime = Number(button.dataset.start);
+      video.play().catch(() => {});
+    }));
+    video.addEventListener('volumechange', () => sound.hidden = !video.muted && video.volume > 0);
+    sound.addEventListener('click', () => {
+      if (video.volume === 0) video.volume = 1;
+      video.muted = false;
+      video.play().catch(() => {});
+    });
+    // Keep native controls available if autoplay is disabled or the user prefers less motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.play().catch(error => {
+        if (error.name !== 'NotAllowedError') return;
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

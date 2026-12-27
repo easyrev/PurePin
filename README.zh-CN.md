@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="80" alt="PurePin 图标" />
+<img src="https://easyrev.github.io/PurePin/assets/icon.png" width="88" height="88" alt="PurePin 图标" />
 
 # PurePin
 
@@ -10,9 +10,9 @@
 
 [English](README.md) · 简体中文
 
-[**下载 PurePin**](https://github.com/easyrev/PurePin/releases/latest) · [完整版宣传片（30 秒，MP4）](https://raw.githubusercontent.com/easyrev/PurePin/main/assets/PurePin-Velocity.mp4)
+[**▶ 在线看宣传片（30 秒）**](https://easyrev.github.io/PurePin/?lang=zh) · [下载 Mac 版 PurePin](https://github.com/easyrev/PurePin/releases/latest)
 
-<a href="https://raw.githubusercontent.com/easyrev/PurePin/main/assets/PurePin-Velocity.mp4"><img src="assets/PurePin-README.gif" width="960" alt="截取一张车票，用箭头标出发车时间，给条码打码，再把车票贴在地图和行程表上方。" /></a>
+<a href="https://easyrev.github.io/PurePin/?lang=zh"><img src="assets/PurePin-README.gif" width="960" alt="截取一张车票，用箭头标出发车时间，给条码打码，再把车票贴在地图和行程表上方。" /></a>
 
 只想截张图，不想先登录、关掉升级弹窗，再到一堆功能里找截图键。
 

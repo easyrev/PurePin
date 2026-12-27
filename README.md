@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="80" alt="PurePin icon" />
+<img src="https://easyrev.github.io/PurePin/assets/icon.png" width="88" height="88" alt="PurePin icon" />
 
 # PurePin
 
@@ -10,9 +10,9 @@ A small, native screenshot app for macOS.
 
 English · [简体中文](README.zh-CN.md)
 
-[**Download PurePin**](https://github.com/easyrev/PurePin/releases/latest) · [Full film (30s, MP4)](https://raw.githubusercontent.com/easyrev/PurePin/main/assets/PurePin-Velocity.mp4)
+[**▶ Watch the film (30s)**](https://easyrev.github.io/PurePin/) · [Download PurePin for Mac](https://github.com/easyrev/PurePin/releases/latest)
 
-<a href="https://raw.githubusercontent.com/easyrev/PurePin/main/assets/PurePin-Velocity.mp4"><img src="assets/PurePin-README.gif" width="960" alt="Capture a train ticket, mark the departure time, mask the barcode, and keep the ticket pinned over a map and itinerary." /></a>
+<a href="https://easyrev.github.io/PurePin/"><img src="assets/PurePin-README.gif" width="960" alt="Capture a train ticket, mark the departure time, mask the barcode, and keep the ticket pinned over a map and itinerary." /></a>
 
 For those tired of signing in, dismissing upgrade prompts,<br />
 and digging through features just to take a screenshot.

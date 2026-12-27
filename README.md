@@ -10,12 +10,14 @@ A small, native screenshot app for macOS.
 
 English · [简体中文](README.zh-CN.md)
 
+[**Download PurePin**](https://github.com/easyrev/PurePin/releases/latest) · [Full film (30s, MP4)](https://raw.githubusercontent.com/easyrev/PurePin/main/assets/PurePin-Velocity.mp4)
+
+<a href="https://raw.githubusercontent.com/easyrev/PurePin/main/assets/PurePin-Velocity.mp4"><img src="assets/PurePin-README.gif" width="960" alt="Capture a train ticket, mark the departure time, mask the barcode, and keep the ticket pinned over a map and itinerary." /></a>
+
 For those tired of signing in, dismissing upgrade prompts,<br />
 and digging through features just to take a screenshot.
 
 </div>
-
-<br />
 
 | Capture | Edit | Pin |
 | :--- | :--- | :--- |
@@ -24,6 +26,36 @@ and digging through features just to take a screenshot.
 No account or cloud history. Screenshots and image processing stay on your Mac. [Privacy →](PRIVACY.md)
 
 ## Memory
+
+PurePin 1.0.4 occupied **5.02 MB** on our M1 Pro Mac. Its newly launched main process used a median of **14.5 MiB** at idle.
+
+<p align="center">
+  <img src="assets/PurePin-Performance.gif" width="768" alt="Installed size and median idle memory. PurePin 1.0.4 used 5.02 MB and 14.5 MiB, Shottr 1.9.1 used 6.84 MB and 60.5 MiB, and Snipaste 2.10.8 used 98.24 MB and 33.7 MiB." />
+</p>
+
+In all three rounds, we dismissed Shottr’s update reminder before sampling each new main process 30–60 seconds after launch. An existing PurePin instance stayed open and was excluded.
+
+<details>
+<summary>Compare all three apps and see how we measured them</summary>
+
+| App | Installed size | Median idle memory |
+| :--- | ---: | ---: |
+| PurePin 1.0.4 (131) | 5.02 MB | 14.5 MiB |
+| Shottr 1.9.1 (128) | 6.84 MB | 60.5 MiB |
+| Snipaste 2.10.8 | 98.24 MB | 33.7 MiB |
+
+December 26, 2026 · Apple M1 Pro · 32 GiB · macOS 27.3.1. All three apps were Universal builds. Installed size sums the lengths of regular files in each `.app`, excluding symlinks. One MB is 1,000,000 bytes.
+
+We rotated the launch order and left all three apps running together with their local settings. We sampled each main process’s physical footprint (`ri_phys_footprint`) once per second, took the median of 31 readings per round, then the median of the three rounds. One MiB is 1,048,576 bytes.
+
+We selected **Next Time** within five seconds of each Shottr launch. Some resources from the reminder may have remained in memory. The existing PurePin instance may have affected global shortcut registration. Across 279 samples, no measured process had a visible window larger than 64 points in both dimensions. These figures cover idle main processes on this Mac. We excluded helper processes and did not measure capture speed.
+
+[Download measurements, build details, and verification scripts (ZIP)](https://raw.githubusercontent.com/easyrev/PurePin/main/docs/data/PurePin-Measurements-2026-12-26.zip)
+
+</details>
+
+<details>
+<summary>Earlier tests · Repeated captures in PurePin 0.9.9 and large pins in 0.9.0</summary>
 
 Three scenarios, 20 captures each. Median memory use during the final 20 seconds of idle time: **21.5–32.7 MiB**.
 
@@ -38,6 +70,8 @@ A 4096 × 4096 px color test image, pinned on screen. One observation per app, u
 <img src="assets/competitor-memory.svg" width="960" alt="Exploratory Pin memory observations: PurePin v0.9.0, 122.19 MiB; Shottr 1.9.1 build 128, 200.09 MiB; Snipaste 2.10.8, 697.58 MiB. Display sizes, import paths, and prior app states differ." />
 
 Measured as total Dirty memory in macOS `footprint`. Display sizes, import paths, and prior app states differed, so treat these as exploratory observations. [Conditions and full records →](docs/competitor-memory-observations.md)
+
+</details>
 
 ## Download
 

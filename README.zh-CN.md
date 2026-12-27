@@ -10,12 +10,13 @@
 
 [English](README.md) · 简体中文
 
-For those tired of signing in, dismissing upgrade prompts,<br />
-and digging through features just to take a screenshot.
+[**下载 PurePin**](https://github.com/easyrev/PurePin/releases/latest) · [完整版宣传片（30 秒，MP4）](https://raw.githubusercontent.com/easyrev/PurePin/main/assets/PurePin-Velocity.mp4)
+
+<a href="https://raw.githubusercontent.com/easyrev/PurePin/main/assets/PurePin-Velocity.mp4"><img src="assets/PurePin-README.gif" width="960" alt="截取一张车票，用箭头标出发车时间，给条码打码，再把车票贴在地图和行程表上方。" /></a>
+
+只想截张图，不想先登录、关掉升级弹窗，再到一堆功能里找截图键。
 
 </div>
-
-<br />
 
 | Capture | Edit | Pin |
 | :--- | :--- | :--- |
@@ -24,6 +25,36 @@ and digging through features just to take a screenshot.
 无账户，无云端历史。截图和图像处理都在本机完成。[隐私说明 →](PRIVACY.zh-CN.md)
 
 ## 内存实测
+
+在测试用的 M1 Pro Mac 上，PurePin 1.0.4 安装后占 **5.02 MB**，新启动主进程的空闲内存中位数为 **14.5 MiB**。
+
+<p align="center">
+  <img src="assets/PurePin-Performance.gif" width="768" alt="安装体积和空闲内存对比。PurePin 1.0.4 为 5.02 MB 和 14.5 MiB，Shottr 1.9.1 为 6.84 MB 和 60.5 MiB，Snipaste 2.10.8 为 98.24 MB 和 33.7 MiB。" />
+</p>
+
+三轮测试都先关闭 Shottr 更新提示，再于各应用启动后的第 30 至 60 秒采样。只统计新启动的主进程，原先运行的 PurePin 实例未计入。
+
+<details>
+<summary>查看三款应用的测量结果和测试条件</summary>
+
+| 应用 | 安装体积 | 空闲内存中位数 |
+| :--- | ---: | ---: |
+| PurePin 1.0.4 (131) | 5.02 MB | 14.5 MiB |
+| Shottr 1.9.1 (128) | 6.84 MB | 60.5 MiB |
+| Snipaste 2.10.8 | 98.24 MB | 33.7 MiB |
+
+2026 年 12 月 26 日，Apple M1 Pro，32 GiB，macOS 27.3.1。三款均为 Universal 版。安装体积按 `.app` 内常规文件的字节数求和，跳过符号链接。1 MB 等于 1,000,000 字节。
+
+三款应用使用各自的本机设置，每轮轮换启动顺序，再同时保持空闲。每秒读取一次主进程的物理内存占用（`ri_phys_footprint`），每轮取 31 次读数的中位数，再取三轮中位数。1 MiB 等于 1,048,576 字节。
+
+每轮都在 5 秒内点了 Shottr 的「Next Time」。弹窗关闭后，相关资源可能仍有残留。原有 PurePin 实例可能影响新进程注册全局快捷键。279 个采样点均未发现被测进程有宽高都超过 64 点的可见窗口。这些数字仅反映本机刚启动后的空闲状态，不包含辅助进程，也未测量截图速度。
+
+[下载采样记录、版本信息和验算脚本（ZIP）](https://raw.githubusercontent.com/easyrev/PurePin/main/docs/data/PurePin-Measurements-2026-12-26.zip)
+
+</details>
+
+<details>
+<summary>历史测试 · PurePin 0.9.9 连续截图与 0.9.0 大图贴图</summary>
 
 三个场景，各连续截图 20 次；结束后 20 秒空闲阶段的内存中位数为 **21.5–32.7 MiB**。
 
@@ -38,6 +69,8 @@ and digging through features just to take a screenshot.
 <img src="assets/competitor-memory.svg" width="960" alt="大图贴图的单次探索记录：PurePin v0.9.0 为 122.19 MiB，Shottr 1.9.1 build 128 为 200.09 MiB，Snipaste 2.10.8 为 697.58 MiB。显示尺寸、导入路径和此前状态不同，仅供参考。" />
 
 测量口径为 macOS `footprint` 的 Dirty 合计。三款的贴图显示尺寸、导入路径和此前使用状态不同，这组记录仅供参考。[测试条件与完整记录 →](docs/competitor-memory-observations.zh-CN.md)
+
+</details>
 
 ## 获取 PurePin
 
